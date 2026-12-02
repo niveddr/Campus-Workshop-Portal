@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+
+<h1>Login</h1>
+
+<p class="subtitle">Access your workshop account</p>
+
+{% for message in messages %}
+    <p class="badge">{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {% for field in form %}
+
+        <div class="form-group">
+
+            <label>{{ field.label }}</label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small class="error">{{ field.errors }}</small>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+        <p class="error">{{ form.non_field_errors }}</p>
+    {% endif %}
+
+    <button type="submit">Login</button>
+
+</form>
+
+
+<p>
+    Don't have an account?
+    <a href="{% url 'signup' %}">Sign Up</a>
+</p>
+
+{% endblock %}

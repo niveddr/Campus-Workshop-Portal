@@ -1,0 +1,271 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | Campus Workshop Portal{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #102a43, #176b87);
+        color: white;
+        padding: 65px 35px;
+        border-radius: 14px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+        color: white;
+    }
+
+    .hero p {
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 750px;
+        margin: 0 auto 25px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: #ffffff;
+        color: #123b55;
+        padding: 13px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 7px;
+    }
+
+    .hero-btn:hover {
+        background: #e2e8f0;
+    }
+
+    .home-section {
+        margin: 40px 0;
+    }
+
+    .home-section h2 {
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .home-workshop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 22px;
+    }
+
+    .home-workshop-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .home-workshop-card h3 {
+        color: #176b87;
+        margin-bottom: 15px;
+    }
+
+    .home-workshop-card p {
+        margin: 10px 0;
+        color: #475569;
+    }
+
+    .approved-label {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .view-all {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .view-all a {
+        display: inline-block;
+        background: #176b87;
+        color: white;
+        padding: 13px 28px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .about-section {
+        background: #f1f5f9;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .home-footer {
+        text-align: center;
+        padding: 25px 10px;
+        color: #64748b;
+        margin-top: 30px;
+    }
+
+    @media(max-width: 600px) {
+        .hero {
+            padding: 40px 18px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>Campus Workshop & Speaker Portal</h1>
+
+    <p>
+        Welcome to the Postgraduate Computer Science Department.
+        Discover technical workshops, research colloquia and
+        seminars conducted by industry experts and academic professionals.
+    </p>
+
+    <a href="{% url 'workshop_list' %}" class="hero-btn">
+        View Workshops
+    </a>
+
+    {% if not user.is_authenticated %}
+
+        <a href="{% url 'signup' %}" class="hero-btn">
+            Register Now
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'proposal' %}" class="hero-btn">
+            Propose a Workshop
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<!-- UPCOMING WORKSHOPS -->
+
+<section class="home-section">
+
+    <h2>Upcoming Workshops</h2>
+
+    <p class="section-subtitle">
+        Explore our latest approved technical workshops and sessions.
+    </p>
+
+
+    <div class="home-workshop-grid">
+
+        {% for workshop in featured_workshops %}
+
+            <div class="home-workshop-card">
+
+                <h3>{{ workshop.title }}</h3>
+
+                <p>
+                    <strong>Speaker:</strong>
+                    {{ workshop.speaker_name }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ workshop.workshop_date }}
+                </p>
+
+                <p>
+                    <strong>Venue:</strong>
+                    {{ workshop.venue }}
+                </p>
+
+                <p>
+                    <strong>Available Seats:</strong>
+                    {{ workshop.seat_capacity }}
+                </p>
+
+                <span class="approved-label">
+                    Approved Workshop
+                </span>
+
+            </div>
+
+        {% empty %}
+
+            <div class="home-workshop-card">
+                <h3>No Upcoming Workshops</h3>
+
+                <p>
+                    New workshops will be announced here.
+                    Please check again soon!
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="view-all">
+
+        <a href="{% url 'workshop_list' %}">
+            View All Workshops →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section">
+
+    <h2>About Our Department</h2>
+
+    <p>
+        The Postgraduate Computer Science Department encourages
+        innovation, technical learning and research through
+        hands-on workshops, expert sessions and academic seminars.
+        Join us to explore new technologies and enhance your skills.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="home-footer">
+
+    <p>
+        © 2026 Postgraduate Computer Science Department.
+        All Rights Reserved.
+    </p>
+
+    <p>Campus Workshop & Speaker Portal</p>
+
+</footer>
+
+{% endblock %}

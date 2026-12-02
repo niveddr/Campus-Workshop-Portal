@@ -1,0 +1,61 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+<div class="profile-card">
+
+    <h2>Welcome, {{ request.user.username }}</h2>
+
+    {% if user_profile.image %}
+        <img src="{{ user_profile.image.url }}"
+             alt="Profile Image"
+             class="profile-image">
+    {% endif %}
+
+    <p>Email: {{ request.user.email }}</p>
+
+    {% for message in messages %}
+        <p class="badge">{{ message }}</p>
+    {% endfor %}
+
+    <h3>Replace Profile Image</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label>{{ field.label }}</label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <small class="error">{{ field.errors }}</small>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">Update Profile Image</button>
+
+    </form>
+
+    <br>
+
+    <form method="POST" action="{% url 'user_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">Logout</button>
+    </form>
+
+</div>
+
+{% endblock %}

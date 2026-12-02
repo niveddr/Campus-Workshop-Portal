@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}User Signup{% endblock %}
+
+{% block content %}
+
+<h1>Create Your Account</h1>
+
+<p class="subtitle">Join the Campus Workshop Portal</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {% for field in form %}
+
+        <div class="form-group">
+
+            <label>{{ field.label }}</label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small class="error">{{ field.errors }}</small>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+    <button type="submit">Register</button>
+
+</form>
+
+
+<p>
+    Already have an account?
+    <a href="{% url 'user_login' %}">Login</a>
+</p>
+
+{% endblock %}

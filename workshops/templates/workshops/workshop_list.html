@@ -1,0 +1,170 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Workshop Catalog{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Workshop Catalog</h1>
+
+    <p class="subtitle">
+        Explore upcoming workshops conducted by our department.
+    </p>
+
+    <!-- Propose Workshop Button -->
+    <div class="proposal-section">
+        <a href="{% url 'proposal' %}" class="add-btn">
+            + Propose a Workshop
+        </a>
+    </div>
+
+    <br>
+
+    <!-- Workshop Cards -->
+    <div class="workshop-list">
+
+        {% for workshop in workshops %}
+
+        <div class="workshop-card">
+
+            <h2>{{ workshop.title }}</h2>
+
+            <p>
+                <strong>Speaker:</strong>
+                {{ workshop.speaker_name }}
+            </p>
+
+            <p>
+                <strong>Speaker Email:</strong>
+                {{ workshop.speaker_email }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ workshop.workshop_date }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ workshop.start_time|default:"Not specified" }}
+                -
+                {{ workshop.end_time|default:"Not specified" }}
+            </p>
+
+            <p>
+                <strong>Venue:</strong>
+                {{ workshop.venue }}
+            </p>
+
+            <p>
+                <strong>Seat Limit:</strong>
+                {{ workshop.seat_capacity }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ workshop.description }}
+            </p>
+
+            <span class="status-badge">
+                Approved
+            </span>
+
+        </div>
+
+        {% empty %}
+
+        <div class="workshop-card">
+            <h3>No Upcoming Workshops</h3>
+
+            <p>
+                There are currently no approved upcoming workshops.
+                You can submit a workshop proposal for admin approval.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?page=1">First</a>
+
+            <a href="?page={{ page_obj.previous_page_number }}">
+                Previous
+            </a>
+
+        {% endif %}
+
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if page_obj.number == num %}
+
+                <span class="current-page">
+                    {{ num }}
+                </span>
+
+            {% else %}
+
+                <a href="?page={{ num }}">
+                    {{ num }}
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if page_obj.has_next %}
+
+            <a href="?page={{ page_obj.next_page_number }}">
+                Next
+            </a>
+
+            <a href="?page={{ page_obj.paginator.num_pages }}">
+                Last
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <p class="page-info">
+        Page {{ page_obj.number }}
+        of {{ page_obj.paginator.num_pages }}
+    </p>
+
+
+    <!-- LOGOUT -->
+
+    <div class="logout-section">
+
+        <form method="POST" action="{% url 'user_logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="delete-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

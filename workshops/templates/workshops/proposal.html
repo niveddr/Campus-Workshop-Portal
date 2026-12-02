@@ -1,0 +1,77 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Workshop Proposal{% endblock %}
+
+{% block content %}
+
+<h1>{{ page_heading }}</h1>
+
+<p class="subtitle">{{ intro }}</p>
+
+{% if proposal_open %}
+    <div class="badge">● Proposal Submission Open</div>
+{% else %}
+    <div class="error">Proposal Submission Closed</div>
+{% endif %}
+
+<form method="POST" id="workshopForm">
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="form-group">
+
+            <label>{{ field.label }}</label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <small class="error">{{ field.errors }}</small>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+
+    <button type="submit">Submit Proposal</button>
+
+</form>
+
+<script>
+document.getElementById("workshopForm").addEventListener("submit", function(e) {
+
+    const date = document.getElementById("id_workshop_date").value;
+    const start = document.getElementById("id_start_time").value;
+    const end = document.getElementById("id_end_time").value;
+    const capacity = document.getElementById("id_seat_capacity").value;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const selectedDate = new Date(date + "T00:00:00");
+
+    if (date && selectedDate < today) {
+        alert("Workshop date cannot be in the past!");
+        e.preventDefault();
+        return;
+    }
+
+    if (start && end && end <= start) {
+        alert("End time must be after start time!");
+        e.preventDefault();
+        return;
+    }
+
+    if (capacity && Number(capacity) <= 0) {
+        alert("Seat capacity must be positive!");
+        e.preventDefault();
+    }
+
+});
+</script>
+
+{% endblock %}

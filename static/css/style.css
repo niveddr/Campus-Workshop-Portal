@@ -1,0 +1,329 @@
+
+/* GENERAL RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #dbeafe, #ede9fe);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* MAIN CONTENT */
+.container {
+    width: 94%;
+    max-width: 1500px;
+    margin: 25px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+h1 {
+    text-align: center;
+    color: #263b68;
+}
+
+h2, h3 {
+    color: #263b68;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* HEADER */
+.site-header {
+    text-align: center;
+    background: #263b68;
+    color: white;
+    padding: 25px 15px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.site-header h2 {
+    color: white;
+    margin: 0 0 5px;
+}
+
+/* NAVIGATION */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    padding: 18px 25px;
+    background: #1e293b;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #93c5fd;
+}
+
+.navbar form {
+    margin: 0;
+}
+
+.navbar button {
+    width: auto;
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #536dfe;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #354fc5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #243a9e;
+}
+
+.add-btn,
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: white;
+    margin: 5px;
+}
+
+.add-btn {
+    background: #354fc5;
+}
+
+.edit-btn {
+    background: #15965a;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+/* WORKSHOP CARDS */
+.workshop-card {
+    background: white;
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.workshop-card h2 {
+    color: #263b68;
+}
+
+.workshop-card p {
+    line-height: 1.6;
+}
+
+/* STATUS AND MESSAGES */
+.badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+.message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+/* PROFILE */
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    max-width: 700px;
+    margin: auto;
+}
+
+.profile-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #354fc5;
+    margin: 15px auto;
+    display: block;
+}
+
+.profile-card input[type="file"] {
+    padding: 10px;
+    background: #f5f5f5;
+}
+
+.profile-card button {
+    margin-top: 10px;
+}
+
+/* SUCCESS PAGE */
+.success-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.success-card a {
+    color: #354fc5;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 9px 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    background: white;
+    color: #354fc5;
+    border: 1px solid #354fc5;
+}
+
+.pagination a:hover {
+    background: #354fc5;
+    color: white;
+}
+
+.pagination .current-page {
+    background: #354fc5;
+    color: white;
+    font-weight: bold;
+}
+
+.page-info {
+    text-align: center;
+    color: #666;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+.site-footer {
+    text-align: center;
+    color: #666;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .container {
+        width: 96%;
+        padding: 25px;
+    }
+
+    .navbar {
+        gap: 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        margin: 10px auto;
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .navbar {
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .site-header {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .workshop-card {
+        padding: 18px;
+    }
+}

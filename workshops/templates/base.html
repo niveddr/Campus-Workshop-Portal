@@ -1,0 +1,57 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Campus Workshop Portal{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h2>Campus Workshop Portal</h2>
+        <p>Postgraduate Computer Science Department</p>
+    </header>
+
+    {% if user.is_authenticated %}
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'workshop_list' %}">Workshops</a>
+
+        <a href="{% url 'proposal' %}">Propose Workshop</a>
+
+        <a href="{% url 'profile' %}">My Profile</a>
+
+        <form method="POST" action="{% url 'user_logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </nav>
+    {% endif %}
+
+    <main class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Campus Workshop Portal</p>
+    </footer>
+
+</body>
+</html>
